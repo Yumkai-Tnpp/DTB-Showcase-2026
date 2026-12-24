@@ -1,0 +1,83 @@
+/* สีจากโปสเตอร์ */
+:root { --blue:#1565a8; --navy:#0b2d4a; }
+* { box-sizing:border-box; margin:0; }
+
+/* ล็อกให้สูงเท่าจอพอดี จึงไม่มีสกรอลบาร์ */
+html, body { height:100%; overflow:hidden; }
+body { height:100dvh; padding:0 12px 1vh; font-family:'IBM Plex Sans','IBM Plex Sans Thai',sans-serif; color:#111;
+  /* พื้นหลังไล่สีตามโปสเตอร์ */
+  background:radial-gradient(circle at 20% 20%,#f8e52c,transparent 45%), radial-gradient(circle at 85% 10%,#f8b222,transparent 45%),
+    radial-gradient(circle at 85% 80%,#2cc9b0,transparent 50%), radial-gradient(circle at 20% 90%,#4fe3f0,transparent 45%), #fbee83; }
+.frame { height:100%; display:flex; flex-direction:column; align-items:center; text-align:center; }
+
+/* แท็บโลโก้ห้อยจากขอบบน สีครีมโปร่งแสงให้กลืนกับพื้นหลัง */
+header { --tab:#fffbe3b8; position:relative; display:flex; align-items:center; gap:min(3vw,24px); padding:1.2vh min(4vw,36px) 1.6vh; background:var(--tab); border-radius:0 0 32px 32px; }
+/* มุมโค้งเว้าสองข้างของแท็บ */
+header::before, header::after { content:""; position:absolute; top:0; width:24px; height:24px; }
+header::before { right:100%; background:radial-gradient(circle at 0 100%,transparent 23.5px,var(--tab) 24px); }
+header::after { left:100%; background:radial-gradient(circle at 100% 100%,transparent 23.5px,var(--tab) 24px); }
+.logo { height:min(6.5vh,10vw); }
+.major { color:var(--blue); text-align:left; line-height:1.3; font-size:min(1.7vh,2.8vw); }
+
+/* เนื้อหากลางหน้า กระจายระยะห่างเท่า ๆ กัน */
+main { flex:1; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; padding:0 12px; }
+.mascot { position:relative; width:min(15vh,30vw); }
+.mascot img { display:block; width:100%; }
+.eye { position:absolute; width:14%; aspect-ratio:1; border-radius:50%; top:47%; transition:transform .1s;
+  background:radial-gradient(circle at 65% 30%,#fff 0 12%,#100804 13% 48%,#70400f 50%); }
+.left { left:24.5%; } .right { left:61%; }
+/* Coming Soon: ป้ายไล่สีวิ่ง และลอยขึ้นลง */
+.soon { font-weight:700; letter-spacing:.2em; font-size:min(3.6vh,6vw); color:#fff; padding:.3em 1em .3em 1.2em; border-radius:50px;
+  background:linear-gradient(90deg,#1565a8,#0e8c80,#6a4fc4,#1565a8) 0 0/300% 100%; box-shadow:0 8px 20px #1565a855;
+  animation:flow 5s linear infinite, bob 1.8s ease-in-out infinite alternate; }
+@keyframes flow { to { background-position:150% 0; } }
+@keyframes bob { to { translate:0 -6px; } }
+h1 { font-weight:700; color:#111; line-height:1; font-size:min(10vh,8vw); }
+.sub { font-size:min(2.2vh,3.6vw); letter-spacing:.3em; }
+.info { font-size:min(2.2vh,3.6vw); color:var(--blue); }
+.info b { margin-right:16px; }
+.info i { margin-right:4px; }
+
+/* นับถอยหลัง มีเส้นคั่นระหว่างช่อง */
+#countdown { display:flex; color:var(--navy); font-size:min(1.8vh,3vw); }
+#countdown[hidden] { display:none; }
+#countdown div { padding:0 min(4vw,32px); }
+#countdown div { position:relative; }
+/* เส้นคั่นบาง ๆ จาง ๆ */
+#countdown div + div::before { content:""; position:absolute; left:0; top:20%; bottom:20%; width:1px; background:#0b2d4a33; }
+#countdown b { display:block; min-width:2ch; font-size:min(6vh,9vw); line-height:1.1; font-variant-numeric:tabular-nums; }
+
+/* แถบเลื่อนแบบ iPhone */
+.slide { --h:clamp(44px,7vh,60px); width:min(88vw,340px); }
+.track { position:relative; height:var(--h); border-radius:var(--h); background:var(--navy); box-shadow:0 8px 20px #0b2d4a44; }
+.track span { position:absolute; inset:0 12px 0 var(--h); display:grid; place-items:center; font-weight:700; font-size:min(16px,4vw);
+  background:linear-gradient(90deg,#8fa3b8 40%,#fff 50%,#8fa3b8 60%) 0 0/200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 2.5s linear infinite; }
+@keyframes shine { from { background-position:100% 0; } to { background-position:-100% 0; } }
+#slider { position:relative; width:100%; height:100%; padding:0 4px; margin:0; background:none; -webkit-appearance:none; appearance:none; cursor:grab; }
+/* ปุ่มกลมสำหรับลาก (ต้องเขียนแยกตามเบราว์เซอร์) */
+#slider::-webkit-slider-thumb { -webkit-appearance:none; width:calc(var(--h) - 8px); height:calc(var(--h) - 8px); border-radius:50%; border:0;
+  background:#f8e52c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2d4a' stroke-width='3'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/50% no-repeat; }
+#slider::-moz-range-thumb { width:calc(var(--h) - 8px); height:calc(var(--h) - 8px); border-radius:50%; border:0; background:#f8e52c; }
+.track:focus-within { outline:3px solid #fff; }
+.slide small { display:block; margin-top:6px; font-size:13px; color:var(--navy); }
+
+/* ไอคอนลิงก์เพจ */
+nav { display:flex; gap:14px; padding:1.2vh 0 1.8vh; }
+nav a { display:grid; place-items:center; width:clamp(30px,6vh,46px); aspect-ratio:1; border-radius:50%; background:#fff; box-shadow:0 3px 10px #0002; color:var(--blue); }
+nav a { text-decoration:none; font-size:clamp(18px,3vh,24px); }
+nav a[aria-label="Instagram"] { color:#e1306c; }
+nav a[aria-label="TikTok"] { color:#000; }
+nav a[aria-label="Facebook"] { color:#1877f2; }
+nav a:hover, nav a:focus-visible { outline:3px solid var(--blue); }
+
+/* ป๊อปอัป */
+dialog { width:min(92vw,760px); max-height:85vh; margin:auto; padding:clamp(20px,5vw,48px); border:0; border-top:10px solid var(--orange); border-radius:20px; line-height:1.8; }
+dialog::backdrop { background:#0b2d4acc; }
+dialog p { margin-top:16px; }
+h2 { color:var(--blue); line-height:1.4; }
+/* ปุ่มปิดแบบวงกลม */
+#close { float:right; display:grid; place-items:center; width:40px; height:40px; padding:0; margin-left:12px; border-radius:50%; background:#eef3f8; color:var(--navy); font-size:18px; transition:.2s; }
+#close:hover, #close:focus-visible { background:var(--navy); color:#fff; rotate:90deg; outline:none; }
+
+/* ปิดการเคลื่อนไหวสำหรับคนที่ตั้งค่าลดภาพเคลื่อนไหว */
+@media (prefers-reduced-motion:reduce) { * , body::before { animation:none !important; transition:none !important; } }

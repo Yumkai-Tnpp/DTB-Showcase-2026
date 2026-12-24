@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <!-- ทำให้หน้าเว็บพอดีกับจอมือถือ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DTB’26 Showcase | Coming Soon</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=IBM+Plex+Sans:wght@400;700&display=swap">
+  <!-- ไอคอนโลโก้จริงของ IG, TikTok, Facebook -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- กรอบหลัก ทุกอย่างอยู่ในหน้าเดียว -->
+  <div class="frame">
+    <!-- แท็บโลโก้ด้านบน -->
+    <header>
+      <img class="logo" src="logo.png" alt="ICT Silpakorn">
+      <p class="major"><b>DIGITAL</b> TECHNOLOGY<br>FOR BUSINESS</p>
+    </header>
+
+    <main>
+      <!-- มาสคอต ตาขยับตามเมาส์หรือนิ้ว -->
+      <span class="mascot">
+        <img src="mascot.png" alt="มาสคอตของงาน">
+        <i class="eye left"></i><i class="eye right"></i>
+      </span>
+      <p class="soon">COMING SOON</p>
+      <h1>DTB Showcase <span>2026</span></h1>
+      <p class="sub">STUDENT EXHIBITION</p>
+      <p class="info">
+        <b><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> 12-13 JAN 2027</b>
+        <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ห้องศิลป์เพชร อาคารกิจกรรมและนันทนาการ</span>
+      </p>
+
+      <!-- นับถอยหลัง -->
+      <div id="countdown">
+        <div><b id="d">0</b>วัน</div>
+        <div><b id="h">0</b>ชั่วโมง</div>
+        <div><b id="m">0</b>นาที</div>
+        <div><b id="s">0</b>วินาที</div>
+      </div>
+
+      <!-- แถบเลื่อนแบบ iPhone: ลากไปสุดทางขวาเพื่อเปิดรายละเอียด -->
+      <div class="slide">
+        <div class="track">
+          <span>DTB Showcase คืออะไร?</span>
+          <input id="slider" type="range" min="0" max="100" value="0" aria-label="เลื่อนเพื่ออ่านรายละเอียด DTB Showcase">
+        </div>
+        <small>เลื่อนเพื่ออ่านรายละเอียด</small>
+      </div>
+    </main>
+
+    <!-- ลิงก์เพจ -->
+    <nav>
+      <a href="https://www.instagram.com/dtbusiness_ict?igsh=MWU0bTI0bndnazNxYg%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+      <a href="https://www.tiktok.com/@dtb.business3?_r=1&amp;_t=ZS-98LtnjnRIxU" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+      <a href="https://www.facebook.com/share/1A8FCYCEDd/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+
+  <!-- ป๊อปอัปรายละเอียด -->
+  <dialog id="popup" aria-labelledby="popup-title">
+    <button id="close" aria-label="ปิด"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <h2 id="popup-title">DTB Showcase คืออะไร</h2>
+    <p><b>DIGITAL TECHNOLOGY FOR BUSINESS SHOWCASE 2026</b><br>เปิดโลกแห่งความคิดสร้างสรรค์ สู่การสร้างสรรค์นวัตกรรมธุรกิจดิจิทัล</p>
+    <p>ขอเชิญทุกท่านร่วมสัมผัสกับศักยภาพ ความสามารถ และความคิดสร้างสรรค์ของนักศึกษาสาขาวิชาเทคโนโลยีดิจิทัลเพื่อธุรกิจ ผ่านนิทรรศการจัดแสดงผลงานประจำปี 2026 ที่รวบรวมผลงานอันโดดเด่นจากนักศึกษาทั้ง 4 ชั้นปี ตั้งแต่ชั้นปีที่ 1–4</p>
+      <p>พบกับผลงานหลากหลายรูปแบบที่สะท้อนถึงความรู้ ทักษะ และประสบการณ์จากการเรียนรู้และลงมือปฏิบัติจริง ไม่ว่าจะเป็นผลงานด้านเทคโนโลยีดิจิทัล การออกแบบและพัฒนาสื่อ นวัตกรรมทางธุรกิจ ตลอดจนการประยุกต์ใช้เทคโนโลยีเพื่อสร้างสรรค์โซลูชันที่ตอบโจทย์โลกธุรกิจยุคใหม่</p>
+      <p>ร่วมค้นพบไอเดียใหม่ ๆ ชื่นชมผลงานแห่งความภาคภูมิใจ และสัมผัสพลังแห่งการเรียนรู้ที่พร้อมต่อยอดสู่อนาคต เพราะทุกผลงานไม่ได้เป็นเพียงสิ่งที่สร้างขึ้นจากห้องเรียน แต่คือก้าวสำคัญของการพัฒนาศักยภาพและการเติบโตสู่การเป็นบุคลากรด้านเทคโนโลยีดิจิทัลเพื่อธุรกิจในอนาคต</p>
+      <p>มาร่วมเปิดประสบการณ์ ชมผลงาน และค้นพบความสามารถของนักศึกษารุ่นใหม่ไปด้วยกัน!</p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
