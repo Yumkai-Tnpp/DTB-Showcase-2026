@@ -27,16 +27,73 @@ slider.oninput = () => {
   last = Number(slider.value);
 };
 slider.onchange = () => {                            // ตอนปล่อยมือ
-  if (slider.value >= 90) popup.showModal();
+  if (slider.value >= 90) openStory();
   slider.value = 0;                                  // เด้งกลับจุดเริ่ม
   last = 0;
 };
-slider.onkeydown = (e) => { if (e.key === "Enter") popup.showModal(); };  // ใช้คีย์บอร์ด
+slider.onkeydown = (e) => { if (e.key === "Enter") openStory(); };  // ใช้คีย์บอร์ด
 document.getElementById("close").onclick = () => popup.close();       // ปิดด้วยปุ่ม ✕
-popup.onclick = (e) => {                                              // ปิดเมื่อกดพื้นหลังด้านนอก
-  const box = popup.getBoundingClientRect();
-  if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) popup.close();
+
+// ===== สตอรี่ 4 หน้า =====
+const pages = document.querySelectorAll(".page");
+const bars = document.querySelectorAll(".bars i");
+let now = 0;                                         // หน้าที่กำลังดู
+
+function show(n) {
+  now = Math.max(0, Math.min(n, pages.length - 1));
+  pages.forEach((p, i) => p.classList.toggle("on", i === now));
+  bars.forEach((b, i) => b.classList.toggle("on", i <= now));
+  document.getElementById("prev").disabled = now === 0;
+  document.getElementById("next").disabled = now === pages.length - 1;
+}
+
+function openStory() {
+  show(0);
+  popup.showModal();
+  // พิกเซลสีกระจายออกรอบ ๆ
+  const box = document.getElementById("pixels");
+  box.innerHTML = "";
+  for (let i = 0; i < 40; i++) {
+    const dot = document.createElement("i");
+    dot.style.background = ["#fff", "#f8e52c", "#f8921a", "#1565a8"][i % 4];
+    dot.style.setProperty("--x", (Math.random() - 0.5) * 90 + "vw");
+    dot.style.setProperty("--y", (Math.random() - 0.3) * 80 + "vh");
+    box.appendChild(dot);
+  }
+}
+
+document.getElementById("prev").onclick = () => show(now - 1);
+document.getElementById("next").onclick = () => show(now + 1);
+popup.onkeydown = (e) => {                           // ปุ่มลูกศรบนคีย์บอร์ด
+  if (e.key === "ArrowRight") show(now + 1);
+  if (e.key === "ArrowLeft") show(now - 1);
 };
+
+// ปัดซ้ายขวา หรือแตะที่หน้าเพื่อเปลี่ยนหน้า
+let startX = 0, startY = 0;
+const story = document.getElementById("story");
+story.onpointerdown = (e) => { startX = e.clientX; startY = e.clientY; };
+story.onpointerup = (e) => {
+  const dx = e.clientX - startX;
+  if (e.target.closest(".flip")) return;             // กดการ์ดไม่ต้องเปลี่ยนหน้า
+  if (Math.abs(dx) > 50) return show(now + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) < 8 && Math.abs(e.clientY - startY) < 8) {
+    const box = story.getBoundingClientRect();
+    show(now + (e.clientX < box.left + box.width / 3 ? -1 : 1));
+  }
+};
+
+// ===== การ์ด: กดเพื่อพลิก เอียงตามเมาส์ =====
+document.querySelectorAll(".flip").forEach((card) => {
+  card.onclick = () => card.setAttribute("aria-pressed", card.getAttribute("aria-pressed") !== "true");
+  card.onpointermove = (e) => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+  };
+  card.onpointerleave = () => { card.style.transform = ""; };
+});
 
 // ===== 3) มาสคอตมองตามเมาส์หรือนิ้ว =====
 function look(event) {

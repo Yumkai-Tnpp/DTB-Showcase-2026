@@ -11,6 +11,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- เส้นสีขาวพื้นหลังแบบในโปสเตอร์ -->
+  <svg class="lines" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M230 630 Q330 700 400 710 L390 790 Q380 830 160 885 Q340 850 380 870 Q400 890 370 990 Q430 850 450 830 Q500 810 570 850 Q540 790 560 760 L720 700 Q610 660 580 620 Q560 580 740 140 Q620 420 560 440 Q450 460 420 640 Q360 690 230 630Z"/>
+    <path d="M360 0 Q430 300 510 340 Q640 390 800 250 M560 440 Q680 420 800 520 M720 700 L800 790"/>
+  </svg>
+
   <!-- กรอบหลัก ทุกอย่างอยู่ในหน้าเดียว -->
   <div class="frame">
     <!-- แท็บโลโก้ด้านบน -->
@@ -47,7 +53,7 @@
           <span>DTB Showcase คืออะไร?</span>
           <input id="slider" type="range" min="0" max="100" value="0" aria-label="เลื่อนเพื่ออ่านรายละเอียด DTB Showcase">
         </div>
-        <small>เลื่อนเพื่ออ่านรายละเอียดเพิ่มเติม</small>
+        <small>เลื่อนเพื่ออ่านรายละเอียด</small>
       </div>
     </main>
 
@@ -60,14 +66,70 @@
   </div>
 
   <!-- ป๊อปอัปรายละเอียด -->
-  <dialog id="popup" aria-labelledby="popup-title">
-    <button id="close" aria-label="ปิด"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-    <h2 id="popup-title">DTB Showcase คืออะไร</h2>
-    <p><b>DIGITAL TECHNOLOGY FOR BUSINESS SHOWCASE 2026</b><br>เปิดโลกแห่งความคิดสร้างสรรค์ สู่การสร้างสรรค์นวัตกรรมธุรกิจดิจิทัล</p>
-    <p>ขอเชิญทุกท่านร่วมสัมผัสกับศักยภาพ ความสามารถ และความคิดสร้างสรรค์ของนักศึกษาสาขาวิชาเทคโนโลยีดิจิทัลเพื่อธุรกิจ ผ่านนิทรรศการจัดแสดงผลงานประจำปี 2026 ที่รวบรวมผลงานอันโดดเด่นจากนักศึกษาทั้ง 4 ชั้นปี ตั้งแต่ชั้นปีที่ 1–4</p>
-      <p>พบกับผลงานหลากหลายรูปแบบที่สะท้อนถึงความรู้ ทักษะ และประสบการณ์จากการเรียนรู้และลงมือปฏิบัติจริง ไม่ว่าจะเป็นจุลนิพนธ์ การออกแบบและพัฒนาเว็ปไซด์ นวัตกรรมทางธุรกิจ ตลอดจนการประยุกต์ใช้เทคโนโลยีเพื่อสร้างสรรค์โซลูชันที่ตอบโจทย์โลกธุรกิจยุคใหม่</p>
-      <p>ร่วมค้นพบไอเดียใหม่ ๆ ชื่นชมผลงานแห่งความภาคภูมิใจ และสัมผัสพลังแห่งการเรียนรู้ที่พร้อมต่อยอดสู่อนาคต เพราะทุกผลงานไม่ได้เป็นเพียงสิ่งที่สร้างขึ้นจากห้องเรียน แต่คือก้าวสำคัญของการพัฒนาศักยภาพและการเติบโตสู่การเป็นบุคลากรด้านเทคโนโลยีดิจิทัลเพื่อธุรกิจในอนาคต</p>
-      <p>มาร่วมเปิดประสบการณ์ ชมผลงาน และค้นพบความสามารถของนักศึกษารุ่นใหม่ไปด้วยกัน!</p>
+  <dialog id="popup" aria-label="DTB Showcase คืออะไร">
+    <div id="pixels" aria-hidden="true"></div>
+    <div class="top">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button id="close" aria-label="ปิด"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+
+    <!-- สตอรี่บอร์ด 4 ฉาก: ซ้ายเป็นภาพ ขวาเป็นเรื่อง -->
+    <div id="story">
+      <section class="page">
+        <div class="art"><b>01</b><div class="door"><span class="mascot"><img src="mascot.png" alt=""><i class="eye left"></i><i class="eye right"></i></span></div></div>
+        <div class="text">
+          <h2 tabindex="-1">เปิดประตูสู่โลก DTB</h2>
+          <p class="lead">เปิดโลกแห่งความคิดสร้างสรรค์ สู่การสร้างนวัตกรรมธุรกิจดิจิทัล</p>
+          <p>พบกับพื้นที่ที่รวบรวมไอเดีย ความสามารถ และผลงานของนักศึกษาที่พร้อมเปลี่ยนความรู้ให้กลายเป็นสิ่งที่เกิดขึ้นจริง</p>
+          <p class="quote">Every Idea Has a Story.</p>
+        </div>
+      </section>
+      <section class="page">
+        <div class="art"><b>02</b><span class="mascot"><img src="mascot.png" alt=""><i class="eye left"></i><i class="eye right"></i></span><ul class="years"><li>ปี 1</li><li>ปี 2</li><li>ปี 3</li><li>ปี 4</li></ul></div>
+        <div class="text">
+          <h2>เบื้องหลังทุกไอเดีย คือคนที่ลงมือทำ</h2>
+          <p>จากการเรียนรู้ในห้องเรียน สู่การลงมือสร้างสรรค์ผลงานจริง พบกับนักศึกษาสาขาวิชาเทคโนโลยีดิจิทัลเพื่อธุรกิจ ทั้ง 4 ชั้นปี ที่นำความรู้ ความคิดสร้างสรรค์ และทักษะที่แตกต่างกันมาพัฒนาเป็นผลงานที่สะท้อนตัวตนและศักยภาพของแต่ละคน</p>
+          <p>ขอเชิญทุกท่านร่วมสัมผัสกับศักยภาพ ความสามารถ และความคิดสร้างสรรค์ของนักศึกษาสาขาวิชาเทคโนโลยีดิจิทัลเพื่อธุรกิจ ผ่านนิทรรศการจัดแสดงผลงานประจำปี 2026 ที่รวบรวมผลงานอันโดดเด่นจากนักศึกษาทั้ง 4 ชั้นปี ตั้งแต่ชั้นปีที่ 1–4</p>
+        </div>
+      </section>
+      <section class="page wide">
+        <div class="text">
+          <h2>จากไอเดีย สู่ผลงานที่จับต้องได้</h2>
+          <div class="cards">
+            <button class="flip" aria-pressed="false">
+              <span class="inner">
+                <span class="front"><i class="fa-solid fa-book-open" aria-hidden="true"></i>จุลนิพนธ์<small>แตะเพื่อพลิก</small></span>
+                <span class="back">ผลงานโปรเจกต์จบของนักศึกษาชั้นปีที่ 4 ที่รวบรวมความรู้และทักษะจากการเรียนตลอดหลักสูตร มาประยุกต์ใช้ในการศึกษา ค้นคว้า และพัฒนาผลงานให้เกิดขึ้นจริง</span>
+              </span>
+            </button>
+            <button class="flip" aria-pressed="false">
+              <span class="inner">
+                <span class="front"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i>ออกแบบและพัฒนาเว็บไซต์<small>แตะเพื่อพลิก</small></span>
+                <span class="back">ถ่ายทอดไอเดียสู่เว็บไซต์ที่ใช้งานได้จริง ผ่านการออกแบบหน้าตาและประสบการณ์ผู้ใช้ ควบคู่กับการพัฒนาด้วยเทคโนโลยีดิจิทัล</span>
+              </span>
+            </button>
+            <button class="flip" aria-pressed="false">
+              <span class="inner">
+                <span class="front"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>นวัตกรรมธุรกิจ<small>แตะเพื่อพลิก</small></span>
+                <span class="back">นำความคิดสร้างสรรค์มาผสานกับเทคโนโลยี เพื่อพัฒนาแนวคิดและนวัตกรรมที่ตอบโจทย์ความต้องการของธุรกิจ และต่อยอดสู่โอกาสใหม่ ๆ</span>
+              </span>
+            </button>
+          </div>
+          <p>ขอเชิญทุกท่านร่วมสัมผัสกับศักยภาพ ความสามารถ และความคิดสร้างสรรค์ของนักศึกษาสาขาวิชาเทคโนโลยีดิจิทัลเพื่อธุรกิจ ผ่านนิทรรศการจัดแสดงผลงานประจำปี 2026 ที่รวบรวมผลงานอันโดดเด่นจากนักศึกษาทั้ง 4 ชั้นปี ตั้งแต่ชั้นปีที่ 1–4</p>
+        </div>
+      </section>
+      <section class="page">
+        <div class="art"><b>04</b><span class="spark">✦</span><span class="mascot"><img src="mascot.png" alt=""><i class="eye left"></i><i class="eye right"></i></span><span class="spark">✦</span></div>
+        <div class="text">
+          <h2>เรื่องราวจะสมบูรณ์ เมื่อคุณมาร่วมเป็นส่วนหนึ่ง</h2>
+          <p>ทุกผลงานมีเรื่องราว ทุกไอเดียมีจุดเริ่มต้น มาร่วมค้นพบแรงบันดาลใจ ชื่นชมความตั้งใจของนักศึกษา และเปิดมุมมองใหม่ ๆ ที่อาจต่อยอดเป็นโอกาสในอนาคต</p>
+          <p class="quote">Your Next Inspiration Starts Here.</p>
+          <p class="when">12-13 JAN 2027 · ห้องศิลป์เพชร อาคารกิจกรรมและนันทนาการ</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="move"><button id="prev">ย้อนกลับ</button><button id="next">ถัดไป</button></div>
   </dialog>
 
   <script src="script.js"></script>
