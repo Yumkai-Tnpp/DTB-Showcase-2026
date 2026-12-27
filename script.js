@@ -43,8 +43,9 @@ function show(n) {
   now = Math.max(0, Math.min(n, pages.length - 1));
   pages.forEach((p, i) => p.classList.toggle("on", i === now));
   bars.forEach((b, i) => b.classList.toggle("on", i <= now));
-  document.getElementById("prev").disabled = now === 0;
-  document.getElementById("next").disabled = now === pages.length - 1;
+  document.getElementById("prev").hidden = now === 0;                 // หน้าแรกไม่มีย้อนกลับ
+  document.getElementById("next").hidden = now === pages.length - 1;  // หน้าสุดท้ายไม่มีถัดไป
+  document.getElementById("done").hidden = now !== pages.length - 1;  // เรียบร้อย มีเฉพาะหน้าสุดท้าย
 }
 
 function openStory() {
@@ -64,6 +65,7 @@ function openStory() {
 
 document.getElementById("prev").onclick = () => show(now - 1);
 document.getElementById("next").onclick = () => show(now + 1);
+document.getElementById("done").onclick = () => popup.close();       // กดแล้วปิดป๊อปอัป
 popup.onkeydown = (e) => {                           // ปุ่มลูกศรบนคีย์บอร์ด
   if (e.key === "ArrowRight") show(now + 1);
   if (e.key === "ArrowLeft") show(now - 1);
